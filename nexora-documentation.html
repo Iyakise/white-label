@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nexora — Complete Documentation</title>
+<style>
+  :root {
+    --nx:       #4F46E5;
+    --nx-dark:  #3730A3;
+    --nx-light: #EEF2FF;
+    --text:     #111827;
+    --muted:    #6B7280;
+    --border:   #E5E7EB;
+    --bg:       #F9FAFB;
+    --code-bg:  #1E1B4B;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    color: var(--text);
+    background: #fff;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 260px; background: var(--code-bg);
+    overflow-y: auto; padding: 0 0 2rem;
+    z-index: 100;
+  }
+  .sidebar-logo {
+    padding: 1.5rem 1.25rem 1rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 0.5rem;
+  }
+  .sidebar-logo h1 {
+    font-size: 1.3rem; font-weight: 700;
+    color: #A5B4FC; letter-spacing: -0.3px;
+  }
+  .sidebar-logo p {
+    font-size: 0.72rem; color: rgba(255,255,255,0.35);
+    margin-top: 2px;
+  }
+  .nav-section {
+    padding: 0.5rem 1.25rem 0.25rem;
+    font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.25);
+    margin-top: 0.5rem;
+  }
+  .nav-link {
+    display: block; padding: 0.4rem 1.25rem;
+    font-size: 0.82rem; color: rgba(255,255,255,0.55);
+    text-decoration: none; border-left: 2px solid transparent;
+    transition: all 0.15s;
+  }
+  .nav-link:hover {
+    color: #fff; background: rgba(255,255,255,0.05);
+    border-left-color: #A5B4FC;
+  }
+  .nav-link.active {
+    color: #A5B4FC; border-left-color: #A5B4FC;
+    background: rgba(165,180,252,0.08);
+  }
+
+  /* ── Main ── */
+  .main {
+    margin-left: 260px;
+    padding: 0;
+  }
+
+  /* ── Cover ── */
+  .cover {
+    background: linear-gradient(135deg, #1E1B4B 0%, #312E81 60%, #4F46E5 100%);
+    padding: 5rem 4rem 4rem;
+    color: #fff;
+  }
+  .cover-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(165,180,252,0.15);
+    border: 1px solid rgba(165,180,252,0.3);
+    color: #A5B4FC; padding: 4px 14px; border-radius: 99px;
+    font-size: 0.78rem; font-weight: 500; margin-bottom: 1.5rem;
+  }
+  .cover h1 {
+    font-size: 3rem; font-weight: 700;
+    letter-spacing: -1px; margin-bottom: 0.75rem;
+  }
+  .cover p {
+    font-size: 1.05rem; opacity: 0.75;
+    max-width: 580px; line-height: 1.7;
+  }
+  .cover-meta {
+    display: flex; gap: 2rem; margin-top: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item { font-size: 0.85rem; }
+  .cover-meta-item .label { opacity: 0.5; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .cover-meta-item .value { font-weight: 600; color: #A5B4FC; }
+
+  /* ── Content sections ── */
+  .section {
+    padding: 3rem 4rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section:last-child { border-bottom: none; }
+  .section-alt { background: var(--bg); }
+
+  h2.section-heading {
+    font-size: 1.6rem; font-weight: 700;
+    color: var(--text); letter-spacing: -0.4px;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--nx-light);
+    display: flex; align-items: center; gap: 10px;
+  }
+  h2.section-heading .icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: var(--nx-light); color: var(--nx);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  h3 {
+    font-size: 1.05rem; font-weight: 600; color: var(--text);
+    margin: 1.75rem 0 0.75rem;
+  }
+  h4 {
+    font-size: 0.9rem; font-weight: 600; color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+    margin: 1.25rem 0 0.5rem;
+  }
+  p { margin-bottom: 1rem; color: #374151; }
+  ul, ol { padding-left: 1.5rem; margin-bottom: 1rem; }
+  li { margin-bottom: 0.3rem; color: #374151; }
+  strong { color: var(--text); }
+
+  /* ── Code blocks ── */
+  pre {
+    background: var(--code-bg); color: #A5B4FC;
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem; line-height: 1.6;
+    overflow-x: auto; margin: 1rem 0;
+  }
+  code {
+    background: #EEF2FF; color: var(--nx-dark);
+    padding: 2px 6px; border-radius: 4px;
+    font-family: 'Courier New', monospace; font-size: 0.85em;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+
+  /* ── Info boxes ── */
+  .info-box {
+    border-radius: 10px; padding: 1rem 1.25rem;
+    margin: 1.25rem 0; font-size: 0.9rem;
+    display: flex; gap: 12px; align-items: flex-start;
+  }
+  .info-box .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+  .info-box.tip  { background: #F0FDF4; border-left: 3px solid #22C55E; }
+  .info-box.warn { background: #FFFBEB; border-left: 3px solid #F59E0B; }
+  .info-box.info { background: #EEF2FF; border-left: 3px solid #4F46E5; }
+  .info-box.danger { background: #FEF2F2; border-left: 3px solid #EF4444; }
+
+  /* ── Tables ── */
+  table {
+    width: 100%; border-collapse: collapse;
+    margin: 1rem 0; font-size: 0.875rem;
+  }
+  th {
+    background: var(--nx-light); color: var(--nx-dark);
+    padding: 0.65rem 1rem; text-align: left;
+    font-weight: 600; font-size: 0.8rem;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  td { padding: 0.65rem 1rem; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: var(--bg); }
+
+  /* ── Feature grid ── */
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem; margin: 1.25rem 0;
+  }
+  .feature-card {
+    border: 1px solid var(--border); border-radius: 10px;
+    padding: 1.1rem; background: #fff;
+  }
+  .feature-card .fc-icon {
+    font-size: 1.3rem; margin-bottom: 0.6rem; display: block;
+  }
+  .feature-card h4 {
+    font-size: 0.875rem; font-weight: 600; color: var(--text);
+    text-transform: none; letter-spacing: 0; margin: 0 0 0.35rem;
+  }
+  .feature-card p {
+    font-size: 0.825rem; color: var(--muted); margin: 0; line-height: 1.5;
+  }
+
+  /* ── Module badge ── */
+  .module-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 99px;
+    font-size: 0.75rem; font-weight: 600;
+    margin-right: 6px; margin-bottom: 4px;
+  }
+
+  /* ── Step list ── */
+  .steps { counter-reset: step; list-style: none; padding: 0; }
+  .steps li {
+    counter-increment: step; padding: 0.75rem 0 0.75rem 3rem;
+    border-bottom: 1px solid var(--border); position: relative;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute; left: 0; top: 0.7rem;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: var(--nx); color: #fff;
+    font-size: 0.78rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .steps li:last-child { border-bottom: none; }
+
+  /* ── Directory tree ── */
+  .tree {
+    background: var(--code-bg); color: #A5B4FC;
+    border-radius: 10px; padding: 1.25rem 1.5rem;
+    font-family: 'Courier New', monospace; font-size: 0.82rem;
+    line-height: 1.8; overflow-x: auto; margin: 1rem 0;
+  }
+  .tree .dir  { color: #93C5FD; }
+  .tree .file { color: #A5B4FC; }
+  .tree .comment { color: rgba(165,180,252,0.4); }
+
+  /* ── Changelog ── */
+  .changelog-item {
+    display: flex; gap: 1rem; padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border); font-size: 0.875rem;
+  }
+  .version-badge {
+    background: var(--nx); color: #fff;
+    padding: 2px 10px; border-radius: 99px;
+    font-size: 0.72rem; font-weight: 700;
+    white-space: nowrap; height: fit-content;
+    margin-top: 2px;
+  }
+
+  /* ── Print ── */
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .cover { padding: 3rem 2rem; }
+    .section { padding: 2rem; page-break-inside: avoid; }
+    pre { white-space: pre-wrap; }
+  }
+
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; }
+    .cover, .section { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     SIDEBAR
+═══════════════════════════════════════════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <h1>⬡ Nexora</h1>
+    <p>Documentation v1.0.0</p>
+  </div>
+
+  <span class="nav-section">Getting started</span>
+  <a href="#overview"       class="nav-link">Overview</a>
+  <a href="#requirements"   class="nav-link">Requirements</a>
+  <a href="#installation"   class="nav-link">Installation</a>
+  <a href="#first-login"    class="nav-link">First login</a>
+
+  <span class="nav-section">Platform</span>
+  <a href="#architecture"   class="nav-link">Architecture</a>
+  <a href="#file-structure" class="nav-link">File structure</a>
+  <a href="#modules"        class="nav-link">Industry modules</a>
+  <a href="#switching"      class="nav-link">Switching industries</a>
+
+  <span class="nav-section">Modules</span>
+  <a href="#construction"   class="nav-link">Construction</a>
+  <a href="#healthcare"     class="nav-link">Healthcare</a>
+  <a href="#realestate"     class="nav-link">Real estate</a>
+  <a href="#legal"          class="nav-link">Legal</a>
+
+  <span class="nav-section">Public portals</span>
+  <a href="#portal-realestate" class="nav-link">Real estate portal</a>
+  <a href="#portal-construction" class="nav-link">Construction portfolio</a>
+  <a href="#portal-booking"  class="nav-link">Healthcare booking</a>
+
+  <span class="nav-section">Configuration</span>
+  <a href="#branding"       class="nav-link">White-label branding</a>
+  <a href="#email"          class="nav-link">Email / SMTP</a>
+  <a href="#users"          class="nav-link">Users &amp; roles</a>
+  <a href="#settings"       class="nav-link">Settings</a>
+
+  <span class="nav-section">Database</span>
+  <a href="#database"       class="nav-link">Database tables</a>
+  <a href="#migrations"     class="nav-link">Migrations</a>
+
+  <span class="nav-section">Customisation</span>
+  <a href="#customising"    class="nav-link">Customising Nexora</a>
+  <a href="#adding-module"  class="nav-link">Adding a new module</a>
+  <a href="#styling"        class="nav-link">Styling &amp; theming</a>
+
+  <span class="nav-section">Support</span>
+  <a href="#faq"            class="nav-link">FAQ</a>
+  <a href="#troubleshooting" class="nav-link">Troubleshooting</a>
+  <a href="#changelog"      class="nav-link">Changelog</a>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════
+     MAIN CONTENT
+═══════════════════════════════════════════════════════ -->
+<main class="main">
+
+  <!-- COVER -->
+  <div class="cover">
+    <div class="cover-badge">⬡ Documentation — v1.0.0</div>
+    <h1>Nexora</h1>
+    <p>
+      The all-in-one, self-hosted, white-label vertical business platform.
+      One install. Four industries. Three public portals. Fully yours.
+    </p>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <div class="label">Version</div>
+        <div class="value">1.0.0</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Stack</div>
+        <div class="value">PHP + MySQL</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Industries</div>
+        <div class="value">4 modules</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">Public portals</div>
+        <div class="value">3 portals</div>
+      </div>
+      <div class="cover-meta-item">
+        <div class="label">License</div>
+        <div class="value">Regular / Extended</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── OVERVIEW ─── -->
+  <section class="section" id="overview">
+    <h2 class="section-heading">
+      <span class="icon">📋</span> Overview
+    </h2>
+    <p>
+      <strong>Nexora</strong> is a self-hosted, multi-industry business management platform
+      built with PHP and MySQL. It is designed to be installed on any standard web hosting
+      environment and configured for one of four industries — Construction, Healthcare,
+      Real Estate, or Legal — through a guided setup wizard.
+    </p>
+    <p>
+      Unlike generic platforms, Nexora loads industry-specific terminology, navigation,
+      database tables, workflows and public-facing portals based on your chosen industry.
+      The white-label branding system means buyers can replace every instance of "Nexora"
+      with their own company name and logo.
+    </p>
+
+    <h3>What's included</h3>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <span class="fc-icon">🏗️</span>
+        <h4>Construction module</h4>
+        <p>Projects, tasks, sites, clients, budgets, file attachments, reports and a public portfolio showcase.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🏥</span>
+        <h4>Healthcare module</h4>
+        <p>Patients, appointments, medical records, doctors, reports and a public online booking portal.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🏠</span>
+        <h4>Real estate module</h4>
+        <p>Properties, leads, viewings, agents, enquiries, reports and a full public property listings portal.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">⚖️</span>
+        <h4>Legal module</h4>
+        <p>Cases, clients, lawyers, documents, billing and invoicing with auto-generated case and invoice numbers.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🌐</span>
+        <h4>3 public portals</h4>
+        <p>Real estate listings, construction portfolio and healthcare appointment booking — all public-facing, no login required.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">✉️</span>
+        <h4>Email notifications</h4>
+        <p>PHPMailer SMTP integration. Configurable from the settings page. Supports Gmail App Password and any SMTP provider.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🎨</span>
+        <h4>White-label branding</h4>
+        <p>Upload your logo, set your company name and tagline. All public portals and emails update automatically.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🔔</span>
+        <h4>Notification bell</h4>
+        <p>In-app notifications for new bookings, enquiries, cases and more. Unread count badge on the topbar.</p>
+      </div>
+      <div class="feature-card">
+        <span class="fc-icon">🛡️</span>
+        <h4>Roles &amp; permissions</h4>
+        <p>Three roles: Superadmin, Admin and User. Superadmin manages settings and users. Full audit logging.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REQUIREMENTS ─── -->
+  <section class="section section-alt" id="requirements">
+    <h2 class="section-heading">
+      <span class="icon">⚙️</span> Server requirements
+    </h2>
+    <p>Nexora runs on any standard PHP/MySQL hosting. No special server configuration required.</p>
+
+    <table>
+      <thead>
+        <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>PHP version</strong></td><td>7.4+</td><td>8.1 or 8.2</td></tr>
+        <tr><td><strong>MySQL / MariaDB</strong></td><td>5.7+</td><td>8.0+</td></tr>
+        <tr><td><strong>PHP extensions</strong></td><td>PDO, PDO_MySQL, mbstring, fileinfo</td><td>Same</td></tr>
+        <tr><td><strong>Web server</strong></td><td>Apache or Nginx</td><td>Apache with mod_rewrite</td></tr>
+        <tr><td><strong>Storage</strong></td><td>50MB for application</td><td>500MB+ for uploads</td></tr>
+        <tr><td><strong>HTTPS</strong></td><td>Optional (local)</td><td>Required (live server)</td></tr>
+      </tbody>
+    </table>
+
+    <div class="info-box tip">
+      <span class="icon">✅</span>
+      <div>
+        Nexora works out of the box on <strong>WAMP</strong>, <strong>XAMPP</strong>,
+        <strong>Laragon</strong>, and any <strong>cPanel</strong> or <strong>shared hosting</strong>
+        that supports PHP 7.4+ and MySQL.
+      </div>
+    </div>
+
+    <h3>Compatible hosting providers</h3>
+    <ul>
+      <li>Hostinger (shared hosting — recommended for first deployment)</li>
+      <li>Namecheap hosting</li>
+      <li>InMotion Hosting</li>
+      <li>Any cPanel-based shared host</li>
+      <li>VPS with LAMP stack (Ubuntu + Apache + MySQL + PHP)</li>
+      <li>DigitalOcean, Linode, Vultr (VPS)</li>
+      <li>Local: WAMP64, XAMPP, Laragon</li>
+    </ul>
+  </section>
+
+  <!-- ─── INSTALLATION ─── -->
+  <section class="section" id="installation">
+    <h2 class="section-heading">
+      <span class="icon">🚀</span> Installation
+    </h2>
+    <p>
+      Nexora installs through a browser-based wizard in four steps.
+      No command line access required.
+    </p>
+
+    <h3>Step-by-step installation</h3>
+    <ol class="steps">
+      <li>
+        <strong>Create a MySQL database</strong><br>
+        Log in to your hosting control panel (cPanel, phpMyAdmin, etc.) and create a new MySQL database and user. Note the database name, username and password.
+      </li>
+      <li>
+        <strong>Upload Nexora files</strong><br>
+        Upload the entire <code>nexora/</code> folder to your server via FTP or your hosting file manager. For local development, place it inside <code>C:\wamp64\www\</code> or your XAMPP <code>htdocs/</code>.
+      </li>
+      <li>
+        <strong>Open the installer</strong><br>
+        Visit <code>http://yourdomain.com/nexora/public/</code> in your browser. The installer will launch automatically on first visit.
+      </li>
+      <li>
+        <strong>Select your industry</strong><br>
+        Choose one of four industries: Construction, Healthcare, Real Estate or Legal. This loads the correct module, database tables and navigation for your business type.
+      </li>
+      <li>
+        <strong>Enter database credentials</strong><br>
+        Enter your database host (usually <code>localhost</code>), database name, username and password. Nexora will create all required tables automatically.
+      </li>
+      <li>
+        <strong>Create your admin account</strong><br>
+        Set your superadmin name, email and password. This is your master account.
+      </li>
+      <li>
+        <strong>Complete and log in</strong><br>
+        Click Finish. You will be redirected to the login page. Use your admin credentials to log in and access the dashboard.
+      </li>
+    </ol>
+
+    <div class="info-box warn">
+      <span class="icon">⚠️</span>
+      <div>
+        <strong>After installation:</strong> The <code>nexora/install/</code> folder remains on your server but the installer is blocked once the platform is installed. For extra security, you may delete the <code>install/</code> folder after setup.
+      </div>
+    </div>
+
+    <h3>Switching industries after installation</h3>
+    <p>
+      To switch your active industry module, open <code>nexora/app/config/installed.php</code>
+      and change the <code>industry</code> value:
+    </p>
+    <pre>return array (
+  'industry' => 'realestate',  // Options: construction, healthcare, realestate, legal
+  'installed_at' => '2024-01-01 00:00:00',
+  'version' => '1.0.0',
+);</pre>
+    <div class="info-box info">
+      <span class="icon">ℹ️</span>
+      <div>
+        Make sure you have run the migration SQL for the target industry before switching.
+        Each industry's migration file is at <code>nexora/modules/{industry}/migrations/</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FIRST LOGIN ─── -->
+  <section class="section section-alt" id="first-login">
+    <h2 class="section-heading">
+      <span class="icon">🔑</span> First login
+    </h2>
+    <p>After installation, the first thing you should do is:</p>
+    <ol>
+      <li>Log in with your superadmin credentials</li>
+      <li>Go to <strong>Settings</strong> → <strong>Company branding</strong></li>
+      <li>Upload your logo, company name, tagline, phone and email</li>
+      <li>Configure SMTP email if you want email notifications</li>
+      <li>Create staff user accounts under <strong>Users</strong></li>
+      <li>Start adding your data — clients, projects, properties, patients, or cases</li>
+    </ol>
+
+    <div class="info-box tip">
+      <span class="icon">💡</span>
+      <div>
+        <strong>Default login URL:</strong> <code>http://yourdomain.com/nexora/public/login</code><br>
+        Your superadmin email and password are the ones you set during installation.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ARCHITECTURE ─── -->
+  <section class="section" id="architecture">
+    <h2 class="section-heading">
+      <span class="icon">🏛️</span> Architecture
+    </h2>
+    <p>
+      Nexora uses a lightweight custom MVC architecture built with vanilla PHP.
+      There are no frameworks or Composer dependencies — just PHP, MySQL and the
+      PHPMailer library for email.
+    </p>
+
+    <h3>How requests work</h3>
+    <p>
+      All requests are routed through <code>nexora/public/index.php</code>.
+      The <code>Router</code> class matches the URL to a controller and method.
+      The <code>ModuleLoader</code> reads the active industry from <code>installed.php</code>,
+      loads the module's <code>module.json</code> manifest, and registers the module's routes
+      and navigation automatically.
+    </p>
+
+    <h3>Core classes</h3>
+    <table>
+      <thead><tr><th>Class</th><th>Location</th><th>Purpose</th></tr></thead>
+      <tbody>
+        <tr><td><code>Router</code></td><td>app/core/Router.php</td><td>URL routing, dispatches to controllers</td></tr>
+        <tr><td><code>Auth</code></td><td>app/core/Auth.php</td><td>Login, logout, session management, role checks</td></tr>
+        <tr><td><code>ModuleLoader</code></td><td>app/core/ModuleLoader.php</td><td>Loads active industry module, nav and routes</td></tr>
+        <tr><td><code>Controller</code></td><td>app/core/Controller.php</td><td>Base controller — view(), post(), requireAuth()</td></tr>
+        <tr><td><code>Model</code></td><td>app/core/Model.php</td><td>Base model — all(), find(), create(), update(), delete()</td></tr>
+        <tr><td><code>Mailer</code></td><td>app/helpers/mail.php</td><td>PHPMailer wrapper, sends HTML emails with branding</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── FILE STRUCTURE ─── -->
+  <section class="section section-alt" id="file-structure">
+    <h2 class="section-heading">
+      <span class="icon">📁</span> File structure
+    </h2>
+    <div class="tree">
+<span class="dir">nexora/</span>
+├── <span class="dir">app/</span>
+│   ├── <span class="dir">config/</span>          <span class="comment"># app.php, database.php, installed.php</span>
+│   ├── <span class="dir">controllers/</span>     <span class="comment"># Dashboard, Auth, Settings, Portal, Booking...</span>
+│   ├── <span class="dir">core/</span>            <span class="comment"># Router, Auth, Model, Controller, ModuleLoader</span>
+│   ├── <span class="dir">helpers/</span>         <span class="comment"># functions.php, upload.php, mail.php</span>
+│   └── <span class="dir">models/</span>          <span class="comment"># Shared models (User, Notification...)</span>
+│
+├── <span class="dir">install/</span>             <span class="comment"># Setup wizard (can be deleted after install)</span>
+│
+├── <span class="dir">modules/</span>
+│   ├── <span class="dir">construction/</span>
+│   │   ├── <span class="dir">controllers/</span>  <span class="comment"># ProjectController, TaskController...</span>
+│   │   ├── <span class="dir">migrations/</span>   <span class="comment"># 001_construction_tables.sql</span>
+│   │   ├── <span class="dir">models/</span>       <span class="comment"># Project, Task, Client, Site</span>
+│   │   ├── <span class="dir">views/</span>        <span class="comment"># projects/, tasks/, clients/, sites/</span>
+│   │   ├── <span class="file">module.json</span>   <span class="comment"># Module manifest — nav, terminology</span>
+│   │   └── <span class="file">routes.php</span>    <span class="comment"># Module route definitions</span>
+│   ├── <span class="dir">healthcare/</span>      <span class="comment"># Same structure</span>
+│   ├── <span class="dir">realestate/</span>      <span class="comment"># Same structure</span>
+│   └── <span class="dir">legal/</span>           <span class="comment"># Same structure</span>
+│
+├── <span class="dir">phpMailer/</span>
+│   └── <span class="dir">src/</span>             <span class="comment"># PHPMailer.php, SMTP.php, Exception.php</span>
+│
+├── <span class="dir">public/</span>              <span class="comment"># Web root — point your domain here</span>
+│   ├── <span class="file">index.php</span>         <span class="comment"># Entry point for all requests</span>
+│   ├── <span class="dir">uploads/</span>
+│   │   ├── <span class="dir">logos/</span>        <span class="comment"># Company logos</span>
+│   │   ├── <span class="dir">properties/</span>   <span class="comment"># Property photos</span>
+│   │   ├── <span class="dir">projects/</span>     <span class="comment"># Project photos</span>
+│   │   └── <span class="dir">legal/</span>        <span class="comment"># Legal document uploads</span>
+│   └── <span class="dir">landing.php</span>       <span class="comment"># Marketing landing page</span>
+│
+└── <span class="dir">views/</span>               <span class="comment"># Shared views</span>
+    ├── <span class="dir">layouts/</span>         <span class="comment"># main.php, auth.php</span>
+    ├── <span class="dir">dashboard/</span>
+    ├── <span class="dir">settings/</span>
+    ├── <span class="dir">users/</span>
+    ├── <span class="dir">portal/</span>          <span class="comment"># Real estate public portal</span>
+    ├── <span class="dir">portfolio/</span>       <span class="comment"># Construction public portfolio</span>
+    └── <span class="dir">booking/</span>         <span class="comment"># Healthcare public booking</span>
+    </div>
+  </section>
+
+  <!-- ─── MODULES ─── -->
+  <section class="section" id="modules">
+    <h2 class="section-heading">
+      <span class="icon">📦</span> Industry modules
+    </h2>
+    <p>
+      Each industry module is a self-contained folder inside <code>nexora/modules/</code>.
+      When activated, it registers its own routes, loads its navigation and makes its
+      models and controllers available to the router.
+    </p>
+    <p>
+      The module manifest file (<code>module.json</code>) defines the module name,
+      terminology (e.g. "Cases" instead of "Projects"), navigation items and features.
+    </p>
+
+    <h3>module.json structure</h3>
+    <pre>{
+  "name": "Real Estate Management",
+  "key": "realestate",
+  "terminology": {
+    "projects": "Properties",
+    "clients":  "Leads"
+  },
+  "nav": [
+    {
+      "label": "Real estate",
+      "items": [
+        { "label": "Properties", "path": "properties", "icon": "ti-home-2" }
+      ]
+    }
+  ]
+}</pre>
+  </section>
+
+  <!-- ─── SWITCHING ─── -->
+  <section class="section section-alt" id="switching">
+    <h2 class="section-heading">
+      <span class="icon">🔄</span> Switching industries
+    </h2>
+    <p>
+      Nexora is designed to run one industry at a time. To switch, edit
+      <code>nexora/app/config/installed.php</code>:
+    </p>
+    <pre>return array (
+  'industry' => 'legal',   // construction | healthcare | realestate | legal
+);</pre>
+    <p>Valid values:</p>
+    <table>
+      <thead><tr><th>Value</th><th>Industry</th><th>Public portal URL</th></tr></thead>
+      <tbody>
+        <tr><td><code>construction</code></td><td>Construction management</td><td>/portfolio</td></tr>
+        <tr><td><code>healthcare</code></td><td>Healthcare management</td><td>/book</td></tr>
+        <tr><td><code>realestate</code></td><td>Real estate management</td><td>/portal</td></tr>
+        <tr><td><code>legal</code></td><td>Legal management</td><td>— (admin only)</td></tr>
+      </tbody>
+    </table>
+    <div class="info-box warn">
+      <span class="icon">⚠️</span>
+      <div>
+        Each module has its own database tables. Run the migration SQL for each industry
+        you want to use before switching. Migration files are in
+        <code>nexora/modules/{industry}/migrations/</code>.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONSTRUCTION ─── -->
+  <section class="section" id="construction">
+    <h2 class="section-heading">
+      <span class="icon">🏗️</span> Construction module
+    </h2>
+    <span class="module-badge" style="background:#EEF2FF;color:#3730A3">industry: construction</span>
+
+    <h3>Sections</h3>
+    <table>
+      <thead><tr><th>Section</th><th>Description</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Projects</strong></td><td>Core project management</td><td>Status tracking, budget vs spend, progress bar, task count, photo uploads (max 10), publish to portfolio</td></tr>
+        <tr><td><strong>Tasks</strong></td><td>Task management per project</td><td>Status (todo / in-progress / done), priority, due dates, assignment</td></tr>
+        <tr><td><strong>Sites</strong></td><td>Construction site directory</td><td>Address, city, country, linked to projects</td></tr>
+        <tr><td><strong>Clients</strong></td><td>Client/company database</td><td>Contact details, linked to projects</td></tr>
+        <tr><td><strong>Reports</strong></td><td>Stats and analytics</td><td>Project overview, budget summary, task breakdown</td></tr>
+        <tr><td><strong>Portfolio</strong></td><td>Public showcase</td><td>Filterable project grid, photo gallery, contact form, email notification</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Publishing a project to the public portfolio</h3>
+    <ol>
+      <li>Go to <strong>Projects</strong> → open a project → click <strong>Edit</strong></li>
+      <li>Scroll to <strong>Project photos &amp; portfolio</strong></li>
+      <li>Upload up to 10 photos</li>
+      <li>Check <strong>Publish to public portfolio</strong></li>
+      <li>Optionally check <strong>Feature on homepage</strong> to show in the featured section</li>
+      <li>Click <strong>Save changes</strong></li>
+    </ol>
+    <p>The project now appears at <code>/portfolio</code>.</p>
+  </section>
+
+  <!-- ─── HEALTHCARE ─── -->
+  <section class="section section-alt" id="healthcare">
+    <h2 class="section-heading">
+      <span class="icon">🏥</span> Healthcare module
+    </h2>
+    <span class="module-badge" style="background:#FDF4FF;color:#7E22CE">industry: healthcare</span>
+
+    <h3>Sections</h3>
+    <table>
+      <thead><tr><th>Section</th><th>Description</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Patients</strong></td><td>Patient registry</td><td>Personal details, blood group, emergency contact, age calculation</td></tr>
+        <tr><td><strong>Appointments</strong></td><td>Appointment scheduling</td><td>Doctor assignment, date/time, status, public booking source tracking</td></tr>
+        <tr><td><strong>Medical records</strong></td><td>Clinical records</td><td>Diagnosis, prescription, lab results, linked to patient</td></tr>
+        <tr><td><strong>Doctors</strong></td><td>Doctor directory</td><td>Specialization, contact, active/inactive status</td></tr>
+        <tr><td><strong>Reports</strong></td><td>Clinical analytics</td><td>Patient stats, appointment breakdown, today's schedule</td></tr>
+        <tr><td><strong>Public booking</strong></td><td>Online booking portal</td><td>4-step wizard, specialty filter, AJAX slot loading, duplicate prevention, confirmation email</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Online booking portal</h3>
+    <p>
+      The booking portal at <code>/book</code> allows patients to book appointments without logging in.
+      The 4-step booking flow works as follows:
+    </p>
+    <ol>
+      <li><strong>Patient details</strong> — name, email, phone, reason for visit</li>
+      <li><strong>Doctor selection</strong> — filter by specialization, AJAX-powered doctor list</li>
+      <li><strong>Date &amp; time</strong> — date picker + available time slots (8am–5pm, 30 min intervals)</li>
+      <li><strong>Confirmation</strong> — booking summary, submit creates appointment in admin</li>
+    </ol>
+
+    <div class="info-box info">
+      <span class="icon">ℹ️</span>
+      <div>
+        <strong>Duplicate prevention:</strong> If a patient tries to book the same doctor at the same
+        date and time as an existing confirmed appointment, the system rejects the booking and
+        marks that slot as unavailable.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── REAL ESTATE ─── -->
+  <section class="section" id="realestate">
+    <h2 class="section-heading">
+      <span class="icon">🏠</span> Real estate module
+    </h2>
+    <span class="module-badge" style="background:#F0FDF4;color:#15803D">industry: realestate</span>
+
+    <h3>Sections</h3>
+    <table>
+      <thead><tr><th>Section</th><th>Description</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Properties</strong></td><td>Property listings</td><td>Type, status, listing type, price, bedrooms, bathrooms, area, photos (max 10), publish toggle</td></tr>
+        <tr><td><strong>Leads</strong></td><td>Buyer/renter CRM</td><td>Interest type, budget range, preferred area, source tracking, status pipeline</td></tr>
+        <tr><td><strong>Viewings</strong></td><td>Viewing appointments</td><td>Linked to property + lead + agent, date/time, status, feedback</td></tr>
+        <tr><td><strong>Agents</strong></td><td>Agent directory</td><td>License number, bio, property/lead/viewing counts</td></tr>
+        <tr><td><strong>Enquiries</strong></td><td>Portal enquiry inbox</td><td>Messages from portal, unread indicator, auto-creates lead</td></tr>
+        <tr><td><strong>Reports</strong></td><td>Portfolio analytics</td><td>Portfolio value, lead pipeline, top agents, recent listings</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Publishing a property to the public portal</h3>
+    <ol>
+      <li>Go to <strong>Properties</strong> → create or edit a property</li>
+      <li>Upload up to 10 photos</li>
+      <li>Check <strong>Published</strong></li>
+      <li>Save — the property appears at <code>/portal</code></li>
+    </ol>
+
+    <h3>How enquiries work</h3>
+    <p>
+      When a visitor fills in the enquiry form on a property detail page:
+    </p>
+    <ul>
+      <li>The message is saved to the <code>re_enquiries</code> table</li>
+      <li>A new lead is automatically created in the Leads section</li>
+      <li>All admin users receive an in-app notification</li>
+      <li>All admin users receive an email with the enquiry details (if SMTP is configured)</li>
+    </ul>
+  </section>
+
+  <!-- ─── LEGAL ─── -->
+  <section class="section section-alt" id="legal">
+    <h2 class="section-heading">
+      <span class="icon">⚖️</span> Legal module
+    </h2>
+    <span class="module-badge" style="background:#FFFBEB;color:#B45309">industry: legal</span>
+
+    <h3>Sections</h3>
+    <table>
+      <thead><tr><th>Section</th><th>Description</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Cases</strong></td><td>Case management</td><td>Auto case number (CASE-YYYY-XXXX), type, status, priority, court name and date, upcoming hearing alerts</td></tr>
+        <tr><td><strong>Clients</strong></td><td>Client database</td><td>Individual or company type, ID/passport number, linked cases</td></tr>
+        <tr><td><strong>Lawyers</strong></td><td>Lawyer directory</td><td>Specialization, bar number, call to bar date, case count, win count</td></tr>
+        <tr><td><strong>Documents</strong></td><td>Document management</td><td>Upload PDFs, Word, Excel files. Linked to cases and clients. Direct download.</td></tr>
+        <tr><td><strong>Billing</strong></td><td>Invoice management</td><td>Auto invoice number, fixed/hourly/retainer billing, outstanding tracking, quick status update</td></tr>
+        <tr><td><strong>Reports</strong></td><td>Practice analytics</td><td>Case breakdown, billing summary, upcoming hearings (14-day), recent cases</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Billing types</h3>
+    <table>
+      <thead><tr><th>Type</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Fixed fee</td><td>Set a flat amount for the service</td></tr>
+        <tr><td>Hourly rate</td><td>Enter hours billed × hourly rate — amount is calculated automatically</td></tr>
+        <tr><td>Retainer</td><td>Monthly or periodic retainer fee</td></tr>
+        <tr><td>Court fee</td><td>Pass-through court filing fees</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── PORTALS ─── -->
+  <section class="section" id="portal-realestate">
+    <h2 class="section-heading">
+      <span class="icon">🌐</span> Real estate public portal
+    </h2>
+    <p><strong>URL:</strong> <code>/portal</code> — no login required.</p>
+    <p>
+      The property portal allows anyone to browse, search and enquire about properties
+      without needing an account. It reads directly from the <code>re_properties</code>
+      table and only shows properties where <code>published = 1</code>.
+    </p>
+
+    <h3>Portal pages</h3>
+    <table>
+      <thead><tr><th>Page</th><th>URL</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Home</td><td>/portal</td><td>Hero search bar, stats, featured listings, browse by city, why choose us</td></tr>
+        <tr><td>All properties</td><td>/portal/properties</td><td>Full listing grid with sidebar filters</td></tr>
+        <tr><td>Property detail</td><td>/portal/properties/{id}</td><td>Photo gallery with thumbnail switcher, specs, agent info, enquiry form, similar properties</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Search and filters</h3>
+    <p>Visitors can filter by: keyword, listing type (sale/rent), property type, city, bedrooms, min and max price. All filters work together and update the URL for shareability.</p>
+  </section>
+
+  <section class="section section-alt" id="portal-construction">
+    <h2 class="section-heading">
+      <span class="icon">🏗️</span> Construction public portfolio
+    </h2>
+    <p><strong>URL:</strong> <code>/portfolio</code> — no login required.</p>
+    <p>
+      Showcases completed and active projects to potential clients. Only projects with
+      <code>published = 1</code> appear. Featured projects (<code>featured = 1</code>) appear in the
+      featured section at the top.
+    </p>
+
+    <h3>Portfolio features</h3>
+    <ul>
+      <li>Stats band — total projects, completed, in progress, planning</li>
+      <li>Featured projects section — star badge, photo, status</li>
+      <li>Filter buttons — All, Completed, Active, Planning, On hold</li>
+      <li>Project detail page — photo gallery, progress bar, description, contact form</li>
+      <li>Contact enquiry form — sends email to all admins, fires notification bell</li>
+    </ul>
+  </section>
+
+  <section class="section" id="portal-booking">
+    <h2 class="section-heading">
+      <span class="icon">📅</span> Healthcare booking portal
+    </h2>
+    <p><strong>URL:</strong> <code>/book</code> — no login required.</p>
+    <p>
+      A full 4-step appointment booking wizard for clinics and hospitals.
+      All bookings go directly into the admin <strong>Appointments</strong> section.
+    </p>
+
+    <h3>Technical features</h3>
+    <ul>
+      <li><strong>AJAX doctor filtering</strong> — select a specialization, doctors update without page reload</li>
+      <li><strong>AJAX time slots</strong> — select a date, available 30-minute slots load dynamically</li>
+      <li><strong>Duplicate prevention</strong> — same doctor + same date + same time is blocked</li>
+      <li><strong>Admin notification</strong> — notification bell fires for all admins instantly</li>
+      <li><strong>Admin email</strong> — detailed booking email sent to all admin accounts</li>
+      <li><strong>Patient confirmation email</strong> — booking details sent to the patient</li>
+      <li><strong>Print confirmation</strong> — confirmation page has a print button</li>
+    </ul>
+
+    <h3>Time slots</h3>
+    <p>
+      Slots are generated from <strong>8:00 AM to 5:00 PM</strong> in 30-minute intervals.
+      Already-booked slots are shown with strikethrough and cannot be selected.
+      Past dates are blocked by the date picker.
+    </p>
+  </section>
+
+  <!-- ─── BRANDING ─── -->
+  <section class="section section-alt" id="branding">
+    <h2 class="section-heading">
+      <span class="icon">🎨</span> White-label branding
+    </h2>
+    <p>
+      Nexora is designed to be fully white-labelled. When you set your company name
+      and upload your logo in Settings, every public-facing page updates automatically.
+    </p>
+
+    <h3>What updates when you set your branding</h3>
+    <table>
+      <thead><tr><th>Setting</th><th>Where it appears</th></tr></thead>
+      <tbody>
+        <tr><td>Company logo</td><td>All 3 public portal navbars and footers, email templates header</td></tr>
+        <tr><td>Company name</td><td>All portal navbars (when no logo uploaded), email footer, browser tab title</td></tr>
+        <tr><td>Company tagline</td><td>Real estate portal hero headline</td></tr>
+        <tr><td>Company phone</td><td>Construction portfolio contact section</td></tr>
+        <tr><td>Company email</td><td>Construction portfolio contact section, portal footer</td></tr>
+      </tbody>
+    </table>
+
+    <h3>How to configure</h3>
+    <ol>
+      <li>Go to <strong>Settings</strong> in the admin sidebar</li>
+      <li>Scroll to <strong>Company branding</strong></li>
+      <li>Upload your logo (PNG with transparent background recommended, max 2MB)</li>
+      <li>Enter your company name, tagline, phone, email and address</li>
+      <li>Click <strong>Save settings</strong></li>
+    </ol>
+
+    <div class="info-box tip">
+      <span class="icon">💡</span>
+      <div>
+        <strong>Logo tip:</strong> Use a PNG with a transparent background, at least 200px wide.
+        The logo will display on a dark background in the portal navbars, so a white or light
+        coloured logo works best.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EMAIL ─── -->
+  <section class="section" id="email">
+    <h2 class="section-heading">
+      <span class="icon">✉️</span> Email / SMTP configuration
+    </h2>
+    <p>
+      Nexora uses <strong>PHPMailer</strong> to send emails. All email settings
+      are configured from the Settings page — no code editing required.
+    </p>
+
+    <h3>Events that trigger emails</h3>
+    <table>
+      <thead><tr><th>Event</th><th>Who receives it</th></tr></thead>
+      <tbody>
+        <tr><td>New portal property enquiry</td><td>All admins</td></tr>
+        <tr><td>New online appointment booking</td><td>All admins + patient (confirmation)</td></tr>
+        <tr><td>New construction portfolio enquiry</td><td>All admins</td></tr>
+        <tr><td>New legal case opened</td><td>All admins</td></tr>
+        <tr><td>New patient registered</td><td>All admins</td></tr>
+        <tr><td>New property listed</td><td>All admins</td></tr>
+        <tr><td>New project created</td><td>All admins</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Setting up Gmail SMTP</h3>
+    <ol class="steps">
+      <li>
+        <strong>Enable 2-Step Verification</strong> on your Google account at
+        <code>myaccount.google.com/security</code>
+      </li>
+      <li>
+        <strong>Create an App Password</strong> — go to
+        <code>myaccount.google.com/apppasswords</code>, select "Mail" and generate
+        a 16-character password
+      </li>
+      <li>
+        In Nexora <strong>Settings → Email notifications (SMTP)</strong>, enter:
+        <ul>
+          <li>SMTP host: <code>smtp.gmail.com</code></li>
+          <li>Port: <code>465</code> (SSL) or <code>587</code> (TLS)</li>
+          <li>Username: your Gmail address</li>
+          <li>Password: the 16-character app password</li>
+          <li>From name: your company name</li>
+          <li>From email: your Gmail address</li>
+        </ul>
+      </li>
+      <li>Check <strong>Enable email notifications</strong></li>
+      <li>Click <strong>Save settings</strong></li>
+      <li>Use the <strong>Send test email</strong> tool to verify</li>
+    </ol>
+
+    <h3>Other SMTP providers</h3>
+    <table>
+      <thead><tr><th>Provider</th><th>Host</th><th>Port</th><th>Encryption</th></tr></thead>
+      <tbody>
+        <tr><td>Gmail</td><td>smtp.gmail.com</td><td>465 / 587</td><td>SSL / TLS</td></tr>
+        <tr><td>Outlook / Office 365</td><td>smtp.office365.com</td><td>587</td><td>TLS</td></tr>
+        <tr><td>Yahoo Mail</td><td>smtp.mail.yahoo.com</td><td>465</td><td>SSL</td></tr>
+        <tr><td>Mailgun</td><td>smtp.mailgun.org</td><td>587</td><td>TLS</td></tr>
+        <tr><td>SendGrid</td><td>smtp.sendgrid.net</td><td>587</td><td>TLS</td></tr>
+        <tr><td>Zoho Mail</td><td>smtp.zoho.com</td><td>465</td><td>SSL</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── USERS ─── -->
+  <section class="section section-alt" id="users">
+    <h2 class="section-heading">
+      <span class="icon">👥</span> Users &amp; roles
+    </h2>
+    <p>Nexora has three user roles with different levels of access.</p>
+
+    <table>
+      <thead><tr><th>Role</th><th>Access level</th><th>Can do</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Superadmin</strong></td>
+          <td>Full access</td>
+          <td>Everything — including settings, user management, deleting any record</td>
+        </tr>
+        <tr>
+          <td><strong>Admin</strong></td>
+          <td>High access</td>
+          <td>All module CRUD, can delete records, cannot change platform settings</td>
+        </tr>
+        <tr>
+          <td><strong>User</strong></td>
+          <td>Standard access</td>
+          <td>View and create records, cannot delete, cannot access Settings or Users</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Creating a user</h3>
+    <ol>
+      <li>Go to <strong>Users</strong> in the admin sidebar</li>
+      <li>Click <strong>New user</strong></li>
+      <li>Enter name, email, password and select a role</li>
+      <li>Click <strong>Create user</strong></li>
+    </ol>
+
+    <div class="info-box info">
+      <span class="icon">ℹ️</span>
+      <div>
+        Only <strong>Superadmin</strong> accounts can create and manage other users.
+        There can only be one Superadmin — assigned during installation.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SETTINGS ─── -->
+  <section class="section" id="settings">
+    <h2 class="section-heading">
+      <span class="icon">⚙️</span> Settings reference
+    </h2>
+    <table>
+      <thead><tr><th>Setting</th><th>Key name</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>Company name</td><td>company_name</td><td>Shown on portals and emails</td></tr>
+        <tr><td>Company logo</td><td>company_logo</td><td>Filename in uploads/logos/</td></tr>
+        <tr><td>Company tagline</td><td>company_tagline</td><td>Portal hero headline</td></tr>
+        <tr><td>Company email</td><td>company_email</td><td>Shown in portal footers</td></tr>
+        <tr><td>Company phone</td><td>company_phone</td><td>Shown in portfolio contact</td></tr>
+        <tr><td>Platform name</td><td>app_name</td><td>Admin sidebar and browser tab</td></tr>
+        <tr><td>Timezone</td><td>timezone</td><td>Affects date display throughout</td></tr>
+        <tr><td>Date format</td><td>date_format</td><td>PHP date() format string</td></tr>
+        <tr><td>Allow registration</td><td>allow_register</td><td>0 = admin creates accounts only</td></tr>
+        <tr><td>SMTP enabled</td><td>mail_enabled</td><td>1 = emails will be sent</td></tr>
+        <tr><td>SMTP host</td><td>mail_host</td><td>e.g. smtp.gmail.com</td></tr>
+        <tr><td>SMTP port</td><td>mail_port</td><td>465 or 587</td></tr>
+        <tr><td>SMTP encryption</td><td>mail_encryption</td><td>ssl or tls</td></tr>
+        <tr><td>SMTP username</td><td>mail_username</td><td>Your email address</td></tr>
+        <tr><td>SMTP password</td><td>mail_password</td><td>App password or account password</td></tr>
+        <tr><td>From name</td><td>mail_from_name</td><td>Sender name in emails</td></tr>
+        <tr><td>From email</td><td>mail_from_email</td><td>Sender address in emails</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── DATABASE ─── -->
+  <section class="section section-alt" id="database">
+    <h2 class="section-heading">
+      <span class="icon">🗄️</span> Database tables
+    </h2>
+
+    <h4>Core tables (all industries)</h4>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>users</td><td>Admin accounts, roles, passwords</td></tr>
+        <tr><td>settings</td><td>All platform settings as key-value pairs</td></tr>
+        <tr><td>notifications</td><td>In-app notification bell items</td></tr>
+        <tr><td>audit_logs</td><td>Full activity log — every login, create, update, delete</td></tr>
+        <tr><td>files</td><td>File attachments linked to any module record</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Construction tables</h4>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>projects</td><td>Projects with status, budget, dates, published, images</td></tr>
+        <tr><td>tasks</td><td>Tasks linked to projects</td></tr>
+        <tr><td>sites</td><td>Construction sites</td></tr>
+        <tr><td>clients</td><td>Construction clients</td></tr>
+        <tr><td>project_members</td><td>Users assigned to projects</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Healthcare tables</h4>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>patients</td><td>Patient records with demographics, blood group, emergency contact</td></tr>
+        <tr><td>appointments</td><td>Appointments with doctor, date, time, booking source</td></tr>
+        <tr><td>medical_records</td><td>Clinical records — diagnosis, prescription, lab results</td></tr>
+        <tr><td>doctors</td><td>Doctor directory with specialization, active status</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Real estate tables</h4>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>re_properties</td><td>Listings with type, status, price, photos, published flag</td></tr>
+        <tr><td>re_leads</td><td>Buyer/renter leads with pipeline status</td></tr>
+        <tr><td>re_viewings</td><td>Viewing appointments linked to property + lead + agent</td></tr>
+        <tr><td>re_agents</td><td>Agent directory with license number</td></tr>
+        <tr><td>re_enquiries</td><td>Portal enquiry messages</td></tr>
+      </tbody>
+    </table>
+
+    <h4>Legal tables</h4>
+    <table>
+      <thead><tr><th>Table</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>legal_cases</td><td>Cases with auto case number, type, status, court details</td></tr>
+        <tr><td>legal_clients</td><td>Clients — individual or company type</td></tr>
+        <tr><td>legal_lawyers</td><td>Lawyers with bar number, specialization, call to bar date</td></tr>
+        <tr><td>legal_documents</td><td>Documents linked to cases/clients with file upload</td></tr>
+        <tr><td>legal_billing</td><td>Invoices with auto invoice number, billing type, payment tracking</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── MIGRATIONS ─── -->
+  <section class="section" id="migrations">
+    <h2 class="section-heading">
+      <span class="icon">🔧</span> Running migrations manually
+    </h2>
+    <p>
+      If you need to run a migration manually (for example, when adding a new industry
+      to an existing install), follow these steps:
+    </p>
+    <ol>
+      <li>Open <strong>phpMyAdmin</strong> and select your database</li>
+      <li>Click the <strong>SQL</strong> tab</li>
+      <li>Open the migration file from <code>nexora/modules/{industry}/migrations/001_{industry}_tables.sql</code></li>
+      <li>Paste the contents and click <strong>Go</strong></li>
+    </ol>
+
+    <div class="info-box tip">
+      <span class="icon">✅</span>
+      <div>
+        All migration files use <code>CREATE TABLE IF NOT EXISTS</code> — they are safe to
+        run multiple times and will not overwrite existing data.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CUSTOMISING ─── -->
+  <section class="section section-alt" id="customising">
+    <h2 class="section-heading">
+      <span class="icon">🛠️</span> Customising Nexora
+    </h2>
+
+    <h3>Changing colours</h3>
+    <p>
+      The primary colour throughout Nexora is defined as CSS variables. Open
+      <code>nexora/views/layouts/main.php</code> and find:
+    </p>
+    <pre>--nx:       #4F46E5;   /* primary indigo */
+--nx-dark:  #3730A3;   /* hover/active */
+--nx-light: #EEF2FF;   /* backgrounds */</pre>
+    <p>Change these three values to match your brand colour.</p>
+
+    <h3>Changing the sidebar logo</h3>
+    <p>
+      The admin sidebar logo is rendered from <code>nexora/views/layouts/main.php</code>.
+      It reads <code>APP_NAME</code> from the settings table. To show a custom logo in
+      the sidebar, upload it through <strong>Settings → Company branding</strong> — the
+      sidebar will automatically switch to your logo.
+    </p>
+
+    <h3>Adding fields to a module</h3>
+    <ol>
+      <li>Add the column to the database: <code>ALTER TABLE {table} ADD COLUMN {field} VARCHAR(200) NULL;</code></li>
+      <li>Add the field to the model's <code>create()</code> and <code>update()</code> calls in the controller</li>
+      <li>Add the input to the create and edit views</li>
+      <li>Add the field to the show view</li>
+    </ol>
+  </section>
+
+  <!-- ─── ADDING A MODULE ─── -->
+  <section class="section" id="adding-module">
+    <h2 class="section-heading">
+      <span class="icon">➕</span> Adding a new industry module
+    </h2>
+    <p>To add a fifth industry (e.g. Hospitality, Education, Logistics):</p>
+    <ol>
+      <li>Create a folder: <code>nexora/modules/yourindustry/</code></li>
+      <li>Create subfolders: <code>controllers/</code>, <code>models/</code>, <code>views/</code>, <code>migrations/</code></li>
+      <li>Create <code>module.json</code> — define name, key, terminology and nav</li>
+      <li>Create <code>routes.php</code> — register all routes using <code>$router->add()</code></li>
+      <li>Create your migration SQL and run it in phpMyAdmin</li>
+      <li>Build your models (extend <code>Model</code>), controllers (extend <code>Controller</code>) and views</li>
+      <li>Add the industry to <code>InstallController.php</code> so the installer creates its tables</li>
+      <li>Add the dashboard block to <code>DashboardController.php</code> and <code>views/dashboard/index.php</code></li>
+      <li>Switch to it in <code>installed.php</code></li>
+    </ol>
+  </section>
+
+  <!-- ─── STYLING ─── -->
+  <section class="section section-alt" id="styling">
+    <h2 class="section-heading">
+      <span class="icon">🎨</span> Styling &amp; theming
+    </h2>
+    <p>
+      Nexora uses Bootstrap 5 for the grid and form elements, and Tabler Icons for
+      the icon set. All custom styles are inline in the view files using CSS variables.
+    </p>
+
+    <h3>CSS classes used throughout</h3>
+    <table>
+      <thead><tr><th>Class</th><th>Description</th></tr></thead>
+      <tbody>
+        <tr><td>.nx-card</td><td>Standard white card with border and padding</td></tr>
+        <tr><td>.nx-stat-card</td><td>Dashboard stat card with icon + number + label</td></tr>
+        <tr><td>.nx-stat-icon</td><td>Coloured icon container inside stat cards</td></tr>
+        <tr><td>.nx-stat-val</td><td>Large number in stat cards</td></tr>
+        <tr><td>.nx-stat-label</td><td>Small label under stat number</td></tr>
+        <tr><td>.nx-page-header</td><td>Page header with title and action button</td></tr>
+        <tr><td>.nx-page-title</td><td>H1 page title</td></tr>
+        <tr><td>.nx-page-sub</td><td>Subtitle/description under the title</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="section" id="faq">
+    <h2 class="section-heading">
+      <span class="icon">❓</span> Frequently asked questions
+    </h2>
+
+    <h3>Can I run multiple industries on one install?</h3>
+    <p>
+      Nexora is designed to run one industry at a time per installation. However, all
+      database tables for all industries can coexist in the same database — switching
+      between them is just changing one line in <code>installed.php</code>. For multiple
+      simultaneous industries, run separate installs in separate folders or subdomains.
+    </p>
+
+    <h3>Can I white-label this completely — remove all Nexora branding?</h3>
+    <p>
+      Yes. With an Extended License you may rebrand completely. Set your company name and
+      logo in Settings. The word "Nexora" only appears in the <code>landing.php</code>
+      marketing page — replace that with your own content.
+    </p>
+
+    <h3>Does the booking portal require patients to create an account?</h3>
+    <p>
+      No. The healthcare booking portal at <code>/book</code> is fully public. Patients
+      enter their name, email and phone directly in the form. No account creation is
+      needed.
+    </p>
+
+    <h3>How do I change the appointment time slots?</h3>
+    <p>
+      Open <code>nexora/app/controllers/BookingController.php</code> and find the
+      <code>getSlots()</code> method. Change the <code>$start</code> and <code>$end</code>
+      times and the <code>$interval</code> (in seconds):
+    </p>
+    <pre>$start    = strtotime('08:00');  // 8:00 AM
+$end      = strtotime('17:00');  // 5:00 PM
+$interval = 30 * 60;            // 30 minutes</pre>
+
+    <h3>How do I add more property photo slots (currently max 10)?</h3>
+    <p>
+      In <code>PropertyController.php</code>, find <code>$maxImages = 10;</code> inside
+      the <code>uploadImages()</code> method and increase it. Also update the JavaScript
+      in the property create/edit views where <code>MAX_IMAGES = 10</code> is defined.
+    </p>
+
+    <h3>Can the real estate portal show properties from multiple agencies?</h3>
+    <p>
+      Yes. Each property has an <code>agent_id</code> linking it to an agent record.
+      Properties from different agents all appear on the same portal. You can filter
+      by agent by extending the portal search with an <code>agent</code> filter parameter.
+    </p>
+
+    <h3>How do I require HTTPS?</h3>
+    <p>
+      Add this to your <code>.htaccess</code> file in the <code>nexora/public/</code> folder:
+    </p>
+    <pre>RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]</pre>
+
+    <h3>How do I change the currency symbol from $ to something else?</h3>
+    <p>
+      Search for <code>$'.number_format</code> across all view files and replace the
+      <code>$</code> with your currency symbol (e.g. ₦, €, £). There is no global
+      currency setting — it is hardcoded in the views for simplicity.
+    </p>
+  </section>
+
+  <!-- ─── TROUBLESHOOTING ─── -->
+  <section class="section section-alt" id="troubleshooting">
+    <h2 class="section-heading">
+      <span class="icon">🔍</span> Troubleshooting
+    </h2>
+
+    <h3>Blank page after installation</h3>
+    <ul>
+      <li>Enable PHP error display temporarily: add <code>ini_set('display_errors',1);</code> to <code>public/index.php</code></li>
+      <li>Check your PHP version is 7.4+</li>
+      <li>Check <code>mod_rewrite</code> is enabled on Apache</li>
+      <li>Check the <code>.htaccess</code> file exists in <code>nexora/public/</code></li>
+    </ul>
+
+    <h3>Image uploads fail</h3>
+    <ul>
+      <li>Check that <code>nexora/public/uploads/</code> and its subfolders exist</li>
+      <li>Check folder permissions — they must be writable (755 or 775)</li>
+      <li>Check <code>upload_max_filesize</code> and <code>post_max_size</code> in php.ini are set to at least 10M</li>
+    </ul>
+
+    <h3>Emails not sending</h3>
+    <ul>
+      <li>Confirm email is enabled in Settings — the <strong>Enabled</strong> checkbox must be checked</li>
+      <li>For Gmail — make sure you are using an <strong>App Password</strong>, not your regular password</li>
+      <li>For Gmail — 2-Step Verification must be turned on before App Passwords work</li>
+      <li>Try port 465 with SSL if port 587 with TLS does not work</li>
+      <li>Check your hosting provider does not block outgoing SMTP on port 587 (some shared hosts do)</li>
+      <li>Use the <strong>Send test email</strong> button in Settings to get a specific error message</li>
+    </ul>
+
+    <h3>404 errors on all pages except home</h3>
+    <ul>
+      <li>This means <code>mod_rewrite</code> is not enabled or <code>.htaccess</code> is not being read</li>
+      <li>On Apache: ensure <code>AllowOverride All</code> is set for your directory in <code>httpd.conf</code></li>
+      <li>On WAMP: click the WAMP icon → Apache → Apache modules → enable <code>rewrite_module</code></li>
+    </ul>
+
+    <h3>Booking portal shows no doctors</h3>
+    <ul>
+      <li>Ensure you are on the <strong>healthcare</strong> industry (<code>installed.php</code>)</li>
+      <li>Ensure at least one doctor is added and marked as <strong>Active</strong> in the Doctors section</li>
+    </ul>
+
+    <h3>Public portal shows no properties / projects</h3>
+    <ul>
+      <li>Properties must have <code>published = 1</code> — edit the property and check the Published checkbox</li>
+      <li>Projects must have <code>published = 1</code> — edit the project and check Publish to portfolio</li>
+    </ul>
+
+    <div class="info-box danger">
+      <span class="icon">🛑</span>
+      <div>
+        <strong>Security reminder:</strong> Change the default admin password immediately after installation.
+        Never use <code>password123</code> or any simple password on a live server.
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CHANGELOG ─── -->
+  <section class="section" id="changelog">
+    <h2 class="section-heading">
+      <span class="icon">📝</span> Changelog
+    </h2>
+
+    <div class="changelog-item">
+      <span class="version-badge">v1.0.0</span>
+      <div>
+        <strong>Initial release</strong> — May 2026<br>
+        <span style="color:var(--muted); font-size:0.875rem">
+          Full platform with 4 industry modules (Construction, Healthcare, Real Estate, Legal),
+          3 public portals, PHPMailer SMTP, white-label branding, notification bell, audit log,
+          file uploads, user roles, 4-step install wizard and marketing landing page.
+        </span>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem; padding:1.5rem; background:var(--nx-light); border-radius:12px">
+      <h3 style="margin-top:0; color:var(--nx-dark)">What's planned for v1.1.0</h3>
+      <ul style="margin:0">
+        <li>React Native mobile companion app</li>
+        <li>Legal module public portal (client case status portal)</li>
+        <li>Multi-language support</li>
+        <li>Dark mode for admin</li>
+        <li>Advanced reporting with charts</li>
+        <li>REST API for third-party integrations</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div style="background:var(--code-bg); color:rgba(255,255,255,0.4);
+               padding:2rem 4rem; font-size:0.82rem; text-align:center">
+    <strong style="color:#A5B4FC">⬡ Nexora v1.0.0</strong>
+    &nbsp;—&nbsp;
+    The all-in-one vertical business platform
+    &nbsp;·&nbsp;
+    Built with PHP + MySQL
+    &nbsp;·&nbsp;
+    Documentation generated May 2026
+    <br><br>
+    <span style="font-size:0.75rem">
+      For support, contact the author through the marketplace where you purchased this item.
+    </span>
+  </div>
+
+</main>
+
+<script>
+// Highlight active nav link based on scroll
+const sections = document.querySelectorAll('section[id], div[id]');
+const navLinks  = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinks.forEach(link => {
+        link.classList.toggle('active',
+          link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll for nav links
+navLinks.forEach(link => {
+  link.addEventListener('click', e => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+    "name": "Construction Management",
+    "key": "construction",
+    "version": "1.0.0",
+    "description": "Full project, task, site and team management for construction companies.",
+    "terminology": {
+        "projects": "Projects",
+        "project":  "Project",
+        "tasks":    "Tasks",
+        "task":     "Task",
+        "clients":  "Clients",
+        "client":   "Client",
+        "sites":    "Sites",
+        "site":     "Site"
+    },
+    "features": [
+        "projects", "tasks", "sites", "clients", "reports", "files"
+    ],
+    "nav": [
+        {
+            "label": "Construction",
+            "items": [
+                { "label": "Projects",  "path": "projects",  "icon": "ti-briefcase"    },
+                { "label": "Tasks",     "path": "tasks",     "icon": "ti-check-list"   },
+                { "label": "Sites",     "path": "sites",     "icon": "ti-map-pin"      },
+                { "label": "Clients",   "path": "clients",   "icon": "ti-building"     }
+            ]
+        },
+        {
+            "label": "Reports",
+            "items": [
+                { "label": "Reports",   "path": "reports",   "icon": "ti-chart-bar"    }
+            ]
+        }
+    ]
+}

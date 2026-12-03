@@ -1,0 +1,37 @@
+{
+    "name": "Legal Management",
+    "key": "legal",
+    "version": "1.0.0",
+    "description": "Case management, client files, documents, time tracking and billing for law firms.",
+    "terminology": {
+        "projects":  "Cases",
+        "project":   "Case",
+        "tasks":     "Tasks",
+        "task":      "Task",
+        "clients":   "Clients",
+        "client":    "Client",
+        "sites":     "Courts",
+        "site":      "Court"
+    },
+    "features": [
+        "cases", "clients", "documents", "billing", "reports", "files"
+    ],
+    "nav": [
+        {
+            "label": "Legal",
+            "items": [
+                { "label": "Cases",     "path": "cases",     "icon": "ti-briefcase"   },
+                { "label": "Clients",   "path": "clients",   "icon": "ti-users"       },
+                { "label": "Lawyers",   "path": "lawyers",   "icon": "ti-scale"       },
+                { "label": "Documents", "path": "documents", "icon": "ti-file-text"   },
+                { "label": "Billing",   "path": "billing",   "icon": "ti-receipt"     }
+            ]
+        },
+        {
+            "label": "Reports",
+            "items": [
+                { "label": "Reports",   "path": "reports",   "icon": "ti-chart-bar"   }
+            ]
+        }
+    ]
+}

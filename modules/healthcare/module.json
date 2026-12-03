@@ -1,0 +1,36 @@
+{
+    "name": "Healthcare Management",
+    "key": "healthcare",
+    "version": "1.0.0",
+    "description": "Patient management, appointments, medical records and documentation for clinics and hospitals.",
+    "terminology": {
+        "projects":  "Patients",
+        "project":   "Patient",
+        "tasks":     "Appointments",
+        "task":      "Appointment",
+        "clients":   "Doctors",
+        "client":    "Doctor",
+        "sites":     "Wards",
+        "site":      "Ward"
+    },
+    "features": [
+        "patients", "appointments", "records", "doctors", "reports", "files"
+    ],
+    "nav": [
+        {
+            "label": "Clinical",
+            "items": [
+                { "label": "Patients",      "path": "patients",      "icon": "ti-users"          },
+                { "label": "Appointments",  "path": "appointments",  "icon": "ti-calendar"       },
+                { "label": "Medical records","path": "records",       "icon": "ti-file-text"      },
+                { "label": "Doctors",       "path": "doctors",       "icon": "ti-stethoscope"    }
+            ]
+        },
+        {
+            "label": "Reports",
+            "items": [
+                { "label": "Reports",       "path": "reports",       "icon": "ti-chart-bar"      }
+            ]
+        }
+    ]
+}

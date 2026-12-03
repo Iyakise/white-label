@@ -1,0 +1,6 @@
+RewriteEngine On
+
+# If public/ is the document root, this file won't even be hit
+# If nexora/ is the document root (localhost subfolder), redirect to public/
+RewriteRule ^$ public/ [L]
+RewriteRule (.*) public/$1 [L]

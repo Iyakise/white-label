@@ -1,0 +1,37 @@
+{
+    "name": "Real Estate Management",
+    "key": "realestate",
+    "version": "1.0.0",
+    "description": "Property listings, lead management, viewings and transactions for real estate agencies.",
+    "terminology": {
+        "projects":  "Properties",
+        "project":   "Property",
+        "tasks":     "Viewings",
+        "task":      "Viewing",
+        "clients":   "Leads",
+        "client":    "Lead",
+        "sites":     "Agents",
+        "site":      "Agent"
+    },
+    "features": [
+        "properties", "leads", "viewings", "agents", "reports", "files"
+    ],
+    "nav": [
+        {
+            "label": "Real estate",
+            "items": [
+                { "label": "Properties", "path": "properties", "icon": "ti-home-2"        },
+                { "label": "Leads",      "path": "leads",      "icon": "ti-users"         },
+                { "label": "Viewings",   "path": "viewings",   "icon": "ti-calendar-event"},
+                { "label": "Agents",     "path": "agents",     "icon": "ti-id-badge"      },
+                { "label": "Enquiries", "path": "enquiries", "icon": "ti-message" }
+            ]
+        },
+        {
+            "label": "Reports",
+            "items": [
+                { "label": "Reports",    "path": "reports",    "icon": "ti-chart-bar"     }
+            ]
+        }
+    ]
+}
